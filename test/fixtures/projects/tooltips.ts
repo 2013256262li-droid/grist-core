@@ -1,4 +1,4 @@
-import { descriptionInfoTooltip, hoverTooltip, tooltipCloseButton, withInfoTooltip } from "app/client/ui/tooltips";
+import { descriptionInfoTooltip, hoverTooltip, overflowTooltip, tooltipCloseButton, withInfoTooltip } from "app/client/ui/tooltips";
 import { testId } from "app/client/ui2018/cssVars";
 import { initGristStyles } from "test/fixtures/projects/helpers/gristStyles";
 import { withLocale } from "test/fixtures/projects/helpers/withLocale";
@@ -8,6 +8,41 @@ import { dom, observable, styled } from "grainjs";
 function setupTest() {
   const showTriggerObs = observable(true);
   return cssTestBox(
+    cssSection("= Overflow Tooltip Tests (for table cells)"),
+    cssRow(
+      cssCell(
+        "Short text",
+        overflowTooltip(),
+        testId("overflow-short"),
+      ),
+      cssLabel("Short text (no tooltip)"),
+    ),
+    cssRow(
+      cssCell(
+        "This is a very long text that should overflow the cell boundary and show a tooltip on hover after 600ms",
+        overflowTooltip(),
+        testId("overflow-long"),
+      ),
+      cssLabel("Long text (hover to see tooltip)"),
+    ),
+    cssRow(
+      cssCell(
+        "Long text with closeOnMousedown: Click me while tooltip is showing",
+        overflowTooltip({ openDelay: 100 }),
+        dom.on("click", () => alert("Click received - tooltip did not interfere!")),
+        testId("overflow-mousedown"),
+      ),
+      cssLabel("Click to verify tooltip doesn't block click"),
+    ),
+    cssRow(
+      cssMultiLineCell(
+        "Line 1\nLine 2\nLine 3\nLine 4\nLine 5 - This cell has vertical overflow",
+        overflowTooltip(),
+        testId("overflow-vertical"),
+      ),
+      cssLabel("Vertical overflow (limited height)"),
+    ),
+    cssSection("= Original Tooltip Tests"),
     cssTrigger("Plain hover", hoverTooltip("Tooltip1"),
       testId("plain"),
     ),
@@ -66,6 +101,16 @@ const cssTestBox = styled("div", `
   max-height: 90vh;
 `);
 
+const cssSection = styled("div", `
+  font-weight: bold;
+  font-size: 1.2em;
+  margin: 20px 0 10px 16px;
+  color: #333;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 5px;
+  width: fit-content;
+`);
+
 const cssTrigger = styled("div", `
   background-color: lightgrey;
   border-radius: 4px;
@@ -84,10 +129,46 @@ const cssRow = styled("div", `
   display: flex;
   flex-direction: row;
   height: 70px;
+  align-items: center;
 `);
 
 const cssLabel = styled("label", `
-  align-self: center;
+  margin-left: 16px;
+  font-size: 0.9em;
+  color: #666;
+`);
+
+const cssCell = styled("div", `
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  width: 200px;
+  padding: 4px 8px;
+  margin: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  &:hover {
+    background-color: #f8f8f8;
+  }
+`);
+
+const cssMultiLineCell = styled("div", `
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  width: 200px;
+  padding: 4px 8px;
+  margin: 16px;
+  overflow: hidden;
+  max-height: 60px;
+  line-height: 18px;
+  white-space: pre-wrap;
+  cursor: pointer;
+  &:hover {
+    background-color: #f8f8f8;
+  }
 `);
 
 initGristStyles();

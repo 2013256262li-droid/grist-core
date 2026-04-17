@@ -79,6 +79,7 @@ export interface IHoverTipOptions extends ITransientTipOptions {
    */
   closeOnClick?: boolean;
 
+
   /**
    * Hide the tip on mousedown on the element it's attached to.
    *

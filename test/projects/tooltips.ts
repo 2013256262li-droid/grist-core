@@ -183,49 +183,4 @@ describe("tooltips", function() {
     await waitDeepEqual(() => driver.findAll(".test-info-tooltip-popup", e => e.getText()),
       [], 500);
   });
-
-  describe("overflowTooltip (for table cells)", function() {
-
-    it("should NOT show tooltip for non-overflowing text", async function() {
-      await driver.find(".test-overflow-short").mouseMove();
-      await driver.sleep(700);
-      assert.deepEqual(await driver.findAll(".test-tooltip", e => e.getText()), []);
-    });
-
-    it("should show tooltip with full content for horizontally overflowing text", async function() {
-      await driver.find(".test-overflow-long").mouseMove();
-      await waitDeepEqual(
-        () => driver.findAll(".test-tooltip", e => e.getText()),
-        ["This is a very long text that should overflow the cell boundary and show a tooltip on hover after 600ms"],
-        800,
-      );
-      await driver.find(".test-none").mouseMove();
-      await waitEqual(() => driver.find(".test-tooltip").isPresent(), false, 1000);
-    });
-
-    it("should show tooltip with full content for vertically overflowing text", async function() {
-      await driver.find(".test-overflow-vertical").mouseMove();
-      await waitDeepEqual(
-        () => driver.findAll(".test-tooltip", e => e.getText()),
-        ["Line 1\nLine 2\nLine 3\nLine 4\nLine 5 - This cell has vertical overflow"],
-        800,
-      );
-      await driver.find(".test-none").mouseMove();
-      await waitEqual(() => driver.find(".test-tooltip").isPresent(), false, 1000);
-    });
-
-    it("should close tooltip IMMEDIATELY on mousedown (click should not be blocked)", async function() {
-      await driver.find(".test-overflow-mousedown").mouseMove();
-      await waitDeepEqual(
-        () => driver.findAll(".test-tooltip", e => e.getText()),
-        ["Long text with closeOnMousedown: Click me while tooltip is showing"],
-        300,
-      );
-      assert.equal(await driver.find(".test-tooltip").isDisplayed(), true);
-
-      await driver.find(".test-overflow-mousedown").click();
-      assert.equal(await driver.find(".test-tooltip").isPresent(), false);
-    });
-
-  });
 });

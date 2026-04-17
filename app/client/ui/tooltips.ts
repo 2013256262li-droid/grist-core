@@ -288,8 +288,11 @@ export function setHoverTooltip(
     tipControl = undefined;
   }
 
-  // We simulate hover effect by handling pointerenter/pointerleave.
-  dom.onElem(refElem, "pointerenter", () => {
+  // We simulate hover effect by handling pointerenter/pointerleave and mouseenter/mouseleave.
+  // We listen to both to support:
+  // 1. Real mouse events (trigger pointerenter first, then mouseenter)
+  // 2. Test automation tools that may only trigger mouseenter
+  function onEnter() {
     if (options.hidden?.get()) { return; }
 
     if (overflowOnly) {
@@ -309,9 +312,12 @@ export function setHoverTooltip(
       clearTimer();
       if (timeoutMs) { resetTimer(close, timeoutMs); }
     }
-  });
+  }
 
+  dom.onElem(refElem, "pointerenter", onEnter);
+  dom.onElem(refElem, "mouseenter", onEnter);
   dom.onElem(refElem, "pointerleave", () => scheduleCloseIfOpen());
+  dom.onElem(refElem, "mouseleave", () => scheduleCloseIfOpen());
 
   if (closeOnMousedown) {
     dom.onElem(refElem, "mousedown", () => { close(); });

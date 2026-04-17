@@ -5,6 +5,7 @@ import {
   FormOptionsSortConfig,
 } from "app/client/components/Forms/FormConfig";
 import { DataRowModel } from "app/client/models/DataRowModel";
+import { overflowTooltip } from "app/client/ui/tooltips";
 import { testId } from "app/client/ui2018/cssVars";
 import {
   ChoiceOptionsByName,
@@ -54,6 +55,7 @@ export class ChoiceListCell extends ChoiceTextBox {
           );
         });
       }),
+      overflowTooltip(),
     );
   }
 

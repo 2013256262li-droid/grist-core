@@ -278,8 +278,13 @@ export function setHoverTooltip(
   dom.onElem(refElem, "pointerenter", () => {
     if (options.hidden?.get()) { return; }
 
-    if (overflowOnly && (refElem as HTMLElement).offsetWidth >= refElem.scrollWidth) {
-      return;
+    if (overflowOnly) {
+      const elem = refElem as HTMLElement;
+      const isOverflowingHorizontally = elem.offsetWidth < elem.scrollWidth;
+      const isOverflowingVertically = elem.offsetHeight < elem.scrollHeight;
+      if (!isOverflowingHorizontally && !isOverflowingVertically) {
+        return;
+      }
     }
     if (!tipControl && !timer) {
       // If we're replacing a tooltip, open without delay.

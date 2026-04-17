@@ -6,6 +6,7 @@ import {
 } from "app/client/components/Forms/FormConfig";
 import { DataRowModel } from "app/client/models/DataRowModel";
 import { urlState } from "app/client/models/gristUrlState";
+import { overflowTooltip } from "app/client/ui/tooltips";
 import { testId, theme } from "app/client/ui2018/cssVars";
 import { icon } from "app/client/ui2018/icons";
 import { cssChoiceList, cssToken } from "app/client/widgets/ChoiceListCell";
@@ -108,6 +109,7 @@ export class ReferenceList extends Reference {
           );
         });
       }),
+      overflowTooltip(),
     );
   }
 

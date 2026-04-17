@@ -1,6 +1,7 @@
 import { DataRowModel } from "app/client/models/DataRowModel";
 import { ViewFieldRec } from "app/client/models/entities/ViewFieldRec";
 import { renderCellMarkdown } from "app/client/ui/MarkdownCellRenderer";
+import { overflowTooltip } from "app/client/ui/tooltips";
 import { theme, vars } from "app/client/ui2018/cssVars";
 import { handleGristLinkClick } from "app/client/ui2018/links";
 import { NTextBox } from "app/client/widgets/NTextBox";
@@ -36,6 +37,7 @@ export class MarkdownTextBox extends NTextBox {
           },
         })),
       ),
+      overflowTooltip(),
     );
   }
 }

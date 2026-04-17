@@ -12,6 +12,7 @@ import { TableRec } from "app/client/models/DocModel";
 import { ViewFieldRec } from "app/client/models/entities/ViewFieldRec";
 import { urlState } from "app/client/models/gristUrlState";
 import { cssLabel, cssRow } from "app/client/ui/RightPanelStyles";
+import { overflowTooltip } from "app/client/ui/tooltips";
 import { hideInPrintView, testId, theme } from "app/client/ui2018/cssVars";
 import { icon } from "app/client/ui2018/icons";
 import { IOptionFull, select } from "app/client/ui2018/menus";
@@ -171,6 +172,7 @@ export class Reference extends NTextBox {
         }),
         testId("ref-text"),
       ),
+      overflowTooltip(),
     );
   }
 }

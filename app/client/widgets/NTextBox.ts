@@ -6,8 +6,9 @@ import { DataRowModel } from "app/client/models/DataRowModel";
 import { ViewFieldRec } from "app/client/models/entities/ViewFieldRec";
 import { fieldWithDefault } from "app/client/models/modelUtil";
 import { FormTextFormat } from "app/client/ui/FormAPI";
-import { cssLabel, cssNumericSpinner, cssRow } from "app/client/ui/RightPanelStyles";
+import { cssLabel, cssRow } from "app/client/ui/RightPanelStyles";
 import { rowHeightConfigColumn } from "app/client/ui/RowHeightConfig";
+import { overflowTooltip } from "app/client/ui/tooltips";
 import { alignmentSelect, buttonSelect, cssButtonSelect, makeButtonSelect } from "app/client/ui2018/buttonSelect";
 import { testId } from "app/client/ui2018/cssVars";
 import { makeLinks } from "app/client/ui2018/links";
@@ -127,6 +128,7 @@ export class NTextBox extends NewAbstractWidget {
       dom.domComputed(use => use(row._isAddRow) || this.isDisposed() ?
         null :
         makeLinks(use(this.valueFormatter).formatAny(use(value), t))),
+      overflowTooltip(),
     );
   }
 

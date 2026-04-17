@@ -11,6 +11,7 @@ import { ViewFieldRec } from "app/client/models/entities/ViewFieldRec";
 import { KoSaveableObservable } from "app/client/models/modelUtil";
 import { Style } from "app/client/models/Styles";
 import { cssLabel, cssRow } from "app/client/ui/RightPanelStyles";
+import { overflowTooltip } from "app/client/ui/tooltips";
 import { testId, theme } from "app/client/ui2018/cssVars";
 import { icon } from "app/client/ui2018/icons";
 import { ChoiceListEntry } from "app/client/widgets/ChoiceListEntry";
@@ -70,6 +71,7 @@ export class ChoiceTextBox extends NTextBox {
           );
         }),
       ),
+      overflowTooltip(),
     );
   }
 

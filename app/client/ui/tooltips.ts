@@ -191,9 +191,10 @@ export function hoverTooltip(tipContent: ITooltipContent, options?: IHoverTipOpt
  */
 export function overflowTooltip(options?: IHoverTipOptions): DomElementMethod {
   const defaultOptions: IHoverTipOptions = {
-    placement: "bottom-start",
+    placement: "top-start",
     overflowOnly: true,
-    modifiers: { offset: { offset: "40, 0" } },
+    openDelay: 500,
+    modifiers: { offset: { offset: "0, 4" } },
   };
   return elem => setHoverTooltip(elem, () => elem.textContent,  { ...defaultOptions, ...options });
 }
@@ -278,13 +279,8 @@ export function setHoverTooltip(
   dom.onElem(refElem, "pointerenter", () => {
     if (options.hidden?.get()) { return; }
 
-    if (overflowOnly) {
-      const elem = refElem as HTMLElement;
-      const isOverflowingHorizontally = elem.offsetWidth < elem.scrollWidth;
-      const isOverflowingVertically = elem.offsetHeight < elem.scrollHeight;
-      if (!isOverflowingHorizontally && !isOverflowingVertically) {
-        return;
-      }
+    if (overflowOnly && (refElem as HTMLElement).offsetWidth >= refElem.scrollWidth) {
+      return;
     }
     if (!tipControl && !timer) {
       // If we're replacing a tooltip, open without delay.

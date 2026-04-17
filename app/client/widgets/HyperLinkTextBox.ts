@@ -2,7 +2,6 @@ import { sanitizeLinkUrl } from "app/client/lib/sanitizeUrl";
 import { DataRowModel } from "app/client/models/DataRowModel";
 import { ViewFieldRec } from "app/client/models/entities/ViewFieldRec";
 import { constructUrl } from "app/client/models/gristUrlState";
-import { overflowTooltip } from "app/client/ui/tooltips";
 import { testId, theme } from "app/client/ui2018/cssVars";
 import { cssIconSpanBackground, iconSpan } from "app/client/ui2018/icons";
 import { cssHoverIn, gristLink } from "app/client/ui2018/links";
@@ -41,7 +40,6 @@ export class HyperLinkTextBox extends NTextBox {
         ),
       ),
       dom.text(use => _formatValue(use(value))),
-      overflowTooltip(),
     );
   }
 }

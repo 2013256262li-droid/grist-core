@@ -79,6 +79,17 @@ export interface IHoverTipOptions extends ITransientTipOptions {
    */
   closeOnClick?: boolean;
 
+  /**
+   * Hide the tip on mousedown on the element it's attached to.
+   *
+   * Defaults to false.
+   *
+   * When set to true, the tooltip will close immediately when the user presses the mouse button,
+   * which is useful for interactive elements like table cells where you don't want the tooltip
+   * to interfere with clicking, double-clicking, or drag selection.
+   */
+  closeOnMousedown?: boolean;
+
   /** Whether to show the tooltip only when the ref element overflows horizontally. */
   overflowOnly?: boolean;
 
@@ -193,6 +204,8 @@ export function overflowTooltip(options?: IHoverTipOptions): DomElementMethod {
   const defaultOptions: IHoverTipOptions = {
     placement: "bottom-start",
     overflowOnly: true,
+    openDelay: 600,
+    closeOnMousedown: true,
     modifiers: { offset: { offset: "40, 0" } },
   };
   return elem => setHoverTooltip(elem, () => elem.textContent,  { ...defaultOptions, ...options });
@@ -207,7 +220,7 @@ export function setHoverTooltip(
   options: IHoverTipOptions = {},
 ) {
   const { key, openDelay = 200, timeoutMs, closeDelay = 100, openOnClick, closeOnClick = true,
-    overflowOnly = false } = options;
+    closeOnMousedown = false, overflowOnly = false } = options;
 
   const tipContentFunc = typeof tipContent === "function" ? tipContent : () => tipContent;
 
@@ -299,11 +312,13 @@ export function setHoverTooltip(
 
   dom.onElem(refElem, "pointerleave", () => scheduleCloseIfOpen());
 
+  if (closeOnMousedown) {
+    dom.onElem(refElem, "mousedown", () => { close(); });
+  }
+
   if (openOnClick) {
-    // If requested, re-open on click.
     dom.onElem(refElem, "click", () => { close(); open(); });
   } else if (closeOnClick) {
-    // If requested, close on click.
     dom.onElem(refElem, "click", () => { close(); });
   }
 
